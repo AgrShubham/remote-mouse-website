@@ -15,42 +15,54 @@ function getInitialTheme(): ThemeChoice {
   return 'light';
 }
 
-const DOWNLOADS = [
+interface DownloadItem {
+  platform: string;
+  name: string;
+  desc: string;
+  href?: string;
+  cta: string;
+  external?: boolean;
+  inDevelopment?: boolean;
+}
+
+const DOWNLOADS: DownloadItem[] = [
   {
-    platform: 'MOBILE CONTROLLER',
+    platform: 'ANDROID · MOBILE',
     name: 'Android Phone',
-    file: 'app-release.apk',
     desc: 'Trackpad, keyboard, dual-stick gamepad, and media remote.',
     href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.5.0/app-release.apk',
     cta: 'Download APK ↓',
     external: false,
   },
   {
-    platform: 'DESKTOP HOST',
+    platform: 'WINDOWS · HOST',
     name: 'Windows 10 / 11',
-    file: 'RemoteMouseServer.exe',
     desc: 'Portable Windows server with system tray and auto-discovery.',
     href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.5.0/RemoteMouseServer.exe',
     cta: 'Download .EXE ↓',
     external: false,
   },
   {
-    platform: 'TELEVISION HOST',
+    platform: 'ANDROID TV · HOST',
     name: 'Android TV',
-    file: 'android-tv-server.apk',
     desc: '10-foot TV server with floating cursor and keyboard input.',
     href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.5.0/android-tv-server.apk',
     cta: 'Download TV APK ↓',
     external: false,
   },
   {
-    platform: 'APPLE HOST',
-    name: 'macOS',
-    file: 'build_macos.sh',
-    desc: 'Native Quartz server for Apple Silicon and Intel Macs.',
-    href: 'https://github.com/AgrShubham/Remote-trackpad-app/blob/main/server/build_macos.sh',
-    cta: 'macOS Setup ↗',
-    external: true,
+    platform: 'IOS · MOBILE',
+    name: 'iOS App',
+    desc: 'iPhone & iPad remote controller app — currently in development.',
+    cta: 'In Development',
+    inDevelopment: true,
+  },
+  {
+    platform: 'MACOS · HOST',
+    name: 'macOS Server',
+    desc: 'Native Quartz server for Apple Silicon & Intel Macs — currently in development.',
+    cta: 'In Development',
+    inDevelopment: true,
   },
 ];
 
@@ -144,20 +156,31 @@ export function App() {
             {DOWNLOADS.map((item) => (
               <div key={item.name} className="download-card">
                 <div>
-                  <div className="download-tag mono">{item.platform}</div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                    <div className="download-tag mono">{item.platform}</div>
+                    {item.inDevelopment && (
+                      <span className="dev-badge mono">IN DEV</span>
+                    )}
+                  </div>
                   <h3>{item.name}</h3>
                   <p>{item.desc}</p>
                 </div>
 
-                <a
-                  href={item.href}
-                  target={item.external ? '_blank' : undefined}
-                  rel={item.external ? 'noreferrer' : undefined}
-                  className="pill-btn-primary"
-                  style={{ width: '100%' }}
-                >
-                  {item.cta}
-                </a>
+                {item.inDevelopment ? (
+                  <span className="pill-btn-disabled" aria-disabled="true">
+                    {item.cta}
+                  </span>
+                ) : (
+                  <a
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noreferrer' : undefined}
+                    className="pill-btn-primary"
+                    style={{ width: '100%' }}
+                  >
+                    {item.cta}
+                  </a>
+                )}
               </div>
             ))}
           </div>
