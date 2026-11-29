@@ -30,7 +30,7 @@ const DOWNLOADS: DownloadItem[] = [
     platform: 'ANDROID · MOBILE',
     name: 'Android Phone',
     desc: 'Trackpad, keyboard, dual-stick gamepad, and media remote.',
-    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.5.0/app-release.apk',
+    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.6.0/app-release.apk',
     cta: 'Download APK ↓',
     external: false,
   },
@@ -38,7 +38,7 @@ const DOWNLOADS: DownloadItem[] = [
     platform: 'WINDOWS · HOST',
     name: 'Windows 10 / 11',
     desc: 'Portable Windows server with system tray and auto-discovery.',
-    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.5.0/RemoteMouseServer.exe',
+    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.6.0/RemoteMouseServer.exe',
     cta: 'Download .EXE ↓',
     external: false,
   },
@@ -46,7 +46,7 @@ const DOWNLOADS: DownloadItem[] = [
     platform: 'ANDROID TV · HOST',
     name: 'Android TV',
     desc: '10-foot TV server with floating cursor and keyboard input.',
-    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.5.0/android-tv-server.apk',
+    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.6.0/android-tv-server.apk',
     cta: 'Download TV APK ↓',
     external: false,
   },
@@ -107,7 +107,7 @@ export function App() {
 
           <div className="container hero-content">
             <div className="hero-eyebrow">
-              <span>v1.5.0</span>
+              <span>v1.6.0</span>
               <span>·</span>
               <span>Local Wi-Fi, Zero Cloud</span>
             </div>
@@ -122,7 +122,7 @@ export function App() {
 
             <div className="hero-ctas">
               <a href="#downloads" className="pill-btn-primary">
-                Download v1.5.0 <span aria-hidden="true">↓</span>
+                Download v1.6.0 <span aria-hidden="true">↓</span>
               </a>
               <a href="#demo" className="pill-btn-secondary">
                 Watch Demo
@@ -193,12 +193,12 @@ export function App() {
         </div>
 
         <div className="footer-bar">
-          <span>Remote Trackpad &amp; Gamepad Pro · v1.5.0</span>
+          <span>Remote Trackpad &amp; Gamepad Pro · v1.6.0</span>
           <div style={{ display: 'flex', gap: '20px' }}>
             <a href="https://github.com/AgrShubham/Remote-trackpad-app" target="_blank" rel="noreferrer">
               App GitHub
             </a>
-            <a href="https://github.com/AgrShubham/Remote-trackpad-app/releases/tag/v1.5.0" target="_blank" rel="noreferrer">
+            <a href="https://github.com/AgrShubham/Remote-trackpad-app/releases/tag/v1.6.0" target="_blank" rel="noreferrer">
               Releases
             </a>
             <a href="https://github.com/AgrShubham/remote-mouse-website" target="_blank" rel="noreferrer">
