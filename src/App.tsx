@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { DotMatrixCanvas } from './components/DotMatrixCanvas';
 import { Navbar } from './components/Navbar';
+import { FeaturePanel } from './components/FeaturePanel';
 
 type ThemeChoice = 'light' | 'dark';
 
@@ -129,31 +130,8 @@ export function App() {
           </div>
         </section>
 
-        {/* SIMPLE SCREENSHOTS STRIP */}
-        <section id="apps" className="section-block container">
-          <div className="section-header">
-            <h2>Every control deck in one app.</h2>
-            <p>Switch cleanly between trackpad, keyboard, gamepad, and media controls.</p>
-          </div>
-
-          <div className="screens-grid">
-            <div className="screen-card">
-              <img src="/screenshots/trackpad.png" alt="Multi-touch trackpad screen" />
-              <h3>Trackpad</h3>
-              <p>Smooth cursor movement, scroll, and instant clicks.</p>
-            </div>
-            <div className="screen-card">
-              <img src="/screenshots/keyboard.png" alt="Full PC keyboard screen" />
-              <h3>Keyboard</h3>
-              <p>Full QWERTY keys, shortcuts, and mini-touchpad.</p>
-            </div>
-            <div className="screen-card">
-              <img src="/screenshots/gamepad.png" alt="Dual-stick gamepad screen" />
-              <h3>Gamepad</h3>
-              <p>Dual analog sticks, triggers, and console presets.</p>
-            </div>
-          </div>
-        </section>
+        {/* SIMPLE FEATURE PANEL */}
+        <FeaturePanel />
 
         {/* EASY DOWNLOADS */}
         <section id="downloads" className="section-block container">
