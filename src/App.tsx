@@ -29,16 +29,16 @@ const DOWNLOADS: DownloadItem[] = [
   {
     platform: 'ANDROID · MOBILE',
     name: 'Android Phone',
-    desc: 'Trackpad, keyboard, dual-stick gamepad, and media remote.',
-    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.6.0/app-release.apk',
+    desc: 'Trackpad, Gboard keyboard, pro gamepad, screen mirroring, and HD webcam.',
+    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v2.0.0/app-release.apk',
     cta: 'Download APK ↓',
     external: false,
   },
   {
     platform: 'WINDOWS · HOST',
     name: 'Windows 10 / 11',
-    desc: 'Portable Windows server with system tray and auto-discovery.',
-    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.6.0/RemoteMouseServer.exe',
+    desc: 'Redesigned Windows server with system tray, auto-discovery, and virtual webcam receiver.',
+    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v2.0.0/RemoteMouseServer.exe',
     cta: 'Download .EXE ↓',
     external: false,
   },
@@ -46,7 +46,7 @@ const DOWNLOADS: DownloadItem[] = [
     platform: 'ANDROID TV · HOST',
     name: 'Android TV',
     desc: '10-foot TV server with floating cursor and keyboard input.',
-    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v1.6.0/android-tv-server.apk',
+    href: 'https://github.com/AgrShubham/Remote-trackpad-app/releases/download/v2.0.0/android-tv-server.apk',
     cta: 'Download TV APK ↓',
     external: false,
   },
@@ -107,7 +107,7 @@ export function App() {
 
           <div className="container hero-content">
             <div className="hero-eyebrow">
-              <span>v1.6.0</span>
+              <span>v2.0.0</span>
               <span>·</span>
               <span>Local Wi-Fi, Zero Cloud</span>
             </div>
@@ -117,12 +117,12 @@ export function App() {
             </h1>
 
             <p className="hero-subtitle">
-              A fast, zero-lag wireless trackpad, keyboard, gamepad, and media remote for Windows, macOS, and Android TV.
+              A fast, zero-lag wireless trackpad, Gboard-layout keyboard, gamepad, screen mirror, and HD phone webcam for Windows and Android TV.
             </p>
 
             <div className="hero-ctas">
               <a href="#downloads" className="pill-btn-primary">
-                Download v1.6.0 <span aria-hidden="true">↓</span>
+                Download v2.0.0 <span aria-hidden="true">↓</span>
               </a>
               <a href="#demo" className="pill-btn-secondary">
                 Watch Demo
