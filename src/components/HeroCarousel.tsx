@@ -6,7 +6,7 @@ interface CarouselSlide {
   tag: string;
   title: string;
   description: string;
-  specs: string[];
+  pillText: string;
   image: string;
   alt: string;
   orientation: 'portrait' | 'landscape';
@@ -19,8 +19,8 @@ const SLIDES: CarouselSlide[] = [
     tag: 'CONTROL HUB · V2.0.0',
     title: 'Every Control Deck in One Hub',
     description:
-      'Auto-discovers your Windows PC or Android TV over local Wi-Fi and puts every remote mode one tap away.',
-    specs: ['Wi-Fi Auto-Discovery', 'Live Connection Pill', 'System Theme'],
+      'Auto-discovers your Windows PC or Android TV over Wi-Fi and puts every remote mode one tap away.',
+    pillText: 'Wi-Fi Auto-Discovery · System Theme',
     image: '/screenshots/dashboard.png',
     alt: 'Remote Trackpad Pro Control Hub screen',
     orientation: 'portrait',
@@ -31,8 +31,8 @@ const SLIDES: CarouselSlide[] = [
     tag: 'TRACKPAD · 120HZ UDP',
     title: 'Zero-Lag Multi-Touch Trackpad',
     description:
-      'Smooth 120Hz cursor physics over Turbo UDP with two-finger scroll, tap-to-click, and an instant quick-text bar.',
-    specs: ['1.0×–2.5× Sensitivity', '2-Finger Scroll', 'Haptic Clicks'],
+      'Smooth 120Hz cursor physics over Turbo UDP with two-finger scroll, tap-to-click, and quick-text input.',
+    pillText: '1.0×–2.5× Sensitivity · Haptic Clicks',
     image: '/screenshots/trackpad.png',
     alt: 'Remote Trackpad Pro Trackpad screen',
     orientation: 'portrait',
@@ -43,8 +43,8 @@ const SLIDES: CarouselSlide[] = [
     tag: 'KEYBOARD · GBOARD ERGONOMICS',
     title: 'Gboard-Layout PC & TV Keyboard',
     description:
-      'Muscle-memory 5-row Android typing paired with Esc, Tab, Ctrl, Alt, F1–F12 keys, and an upper mini-trackpad.',
-    specs: ['Floating Key Bubbles', 'Fn & Nav Grid', 'Built-In Mini Pad'],
+      'Muscle-memory 5-row Android typing paired with Esc, Tab, Ctrl, Alt, F1–F12 keys, and a mini-trackpad.',
+    pillText: 'Floating Bubbles · Fn & Nav Grid',
     image: '/screenshots/keyboard.png',
     alt: 'Remote Trackpad Pro Keyboard screen',
     orientation: 'portrait',
@@ -55,8 +55,8 @@ const SLIDES: CarouselSlide[] = [
     tag: 'SHOW ON PC · MIRROR & WEBCAM',
     title: 'Screen Mirroring & HD Webcam',
     description:
-      'Mirror your Android display to your monitor or stream CameraX HD video to Zoom, Teams, and OBS over Wi-Fi.',
-    specs: ['540p / 720p / 1080p', 'OBS Virtual Cam', 'Privacy Pause'],
+      'Mirror your Android display to your monitor or stream CameraX HD video to Zoom, Teams, and OBS.',
+    pillText: '540p–1080p · OBS Virtual Cam',
     image: '/screenshots/show-on-pc.png',
     alt: 'Remote Trackpad Pro Show on PC screen',
     orientation: 'portrait',
@@ -68,7 +68,7 @@ const SLIDES: CarouselSlide[] = [
     title: 'Dual-Stick Landscape Gamepad',
     description:
       'Full-width landscape controller with dual analog sticks, LT/LB/RT/RB triggers, Xbox & PS presets, and rumble.',
-    specs: ['Landscape Only', 'Xbox & PS Layouts', 'Ambient Mouse Swipe'],
+    pillText: 'Landscape Only · Xbox & PS Layouts',
     image: '/screenshots/gamepad.png',
     alt: 'Remote Trackpad Pro Gamepad screen in landscape mode',
     orientation: 'landscape',
@@ -80,7 +80,7 @@ const SLIDES: CarouselSlide[] = [
     title: 'Matte Monochromatic Media Deck',
     description:
       'High-contrast Play/Pause disc, ±4% master volume scrubber, ±10s seek, and one-tap Fullscreen & Subtitles.',
-    specs: ['Volume Scrubber', '±10s Precision Seek', 'F / C / Esc Keys'],
+    pillText: 'Volume Scrubber · ±10s Precision Seek',
     image: '/screenshots/media.png',
     alt: 'Remote Trackpad Pro Media screen',
     orientation: 'portrait',
@@ -92,7 +92,7 @@ const SLIDES: CarouselSlide[] = [
     title: 'Presentation & Rehearsal Timer',
     description:
       'Run PowerPoint, Keynote, or Google Slides with a countdown timer, haptic alerts, and giant Prev/Next pads.',
-    specs: ['Countdown Alerts', 'F5 / Shift+F5', 'Black & White Screen'],
+    pillText: 'Countdown Alerts · F5 / Shift+F5',
     image: '/screenshots/presentation.png',
     alt: 'Remote Trackpad Pro Presentation screen',
     orientation: 'portrait',
@@ -104,7 +104,7 @@ const SLIDES: CarouselSlide[] = [
     title: 'One-Tap PC Shortcut Grid',
     description:
       'Trigger Windows snapping, Task Manager, Copy/Paste/Undo, and browser tab shortcuts in a single tap.',
-    specs: ['4 Quick Categories', 'Alt+Tab & Win+D', 'Instant Sent ✓'],
+    pillText: '4 Quick Categories · Instant Sent ✓',
     image: '/screenshots/macros.png',
     alt: 'Remote Trackpad Pro Macros screen',
     orientation: 'portrait',
@@ -116,7 +116,7 @@ const SLIDES: CarouselSlide[] = [
     title: 'System-Themed & On-Device',
     description:
       'Follows your phone theme automatically with 6 monochrome accents, port diagnostics, and 1-tap JSON backups.',
-    specs: ['Dark & Studio Light', 'Port Diagnostics', '100% Local Backup'],
+    pillText: 'Dark & Studio Light · 100% Local Backup',
     image: '/screenshots/settings.png',
     alt: 'Remote Trackpad Pro Settings screen',
     orientation: 'portrait',
@@ -125,39 +125,36 @@ const SLIDES: CarouselSlide[] = [
 
 const AUTO_INTERVAL_MS = 4500;
 
+function getCircularOffset(index: number, activeIndex: number, total: number): number {
+  let diff = index - activeIndex;
+  const half = total / 2;
+  if (diff > half) diff -= total;
+  if (diff < -half) diff += total;
+  return diff;
+}
+
 export const HeroCarousel: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
-  const [direction, setDirection] = useState<'next' | 'prev'>('next');
   const touchStartX = useRef<number | null>(null);
 
   const total = SLIDES.length;
-  const current = SLIDES[activeIndex];
   const shouldAutoAdvance = isPlaying && !isHovered;
 
   useEffect(() => {
     if (!shouldAutoAdvance) return;
     const timer = window.setInterval(() => {
-      setDirection('next');
       setActiveIndex((prev) => (prev + 1) % total);
     }, AUTO_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [shouldAutoAdvance, total, activeIndex]);
 
-  const goTo = (index: number) => {
-    const normalized = (index + total) % total;
-    setDirection(normalized >= activeIndex ? 'next' : 'prev');
-    setActiveIndex(normalized);
-  };
-
   const handlePrev = () => {
-    setDirection('prev');
     setActiveIndex((prev) => (prev - 1 + total) % total);
   };
 
   const handleNext = () => {
-    setDirection('next');
     setActiveIndex((prev) => (prev + 1) % total);
   };
 
@@ -189,10 +186,10 @@ export const HeroCarousel: React.FC = () => {
   return (
     <div
       id="demo"
-      className="carousel-frame obsidian-surface"
+      className="pcarousel-shell"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Remote Trackpad Pro app screen showcase"
+      aria-label="Remote Trackpad Pro 3D app screen carousel"
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setIsHovered(true)}
@@ -200,20 +197,20 @@ export const HeroCarousel: React.FC = () => {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Top Bar */}
-      <div className="carousel-topbar">
-        <div className="carousel-status">
-          <span className={`carousel-live-dot ${shouldAutoAdvance ? 'running' : ''}`} aria-hidden="true" />
-          <span className="mono">APP SCREEN TOUR · v2.0.0</span>
+      {/* Top Meta & Controls */}
+      <div className="pcarousel-header">
+        <div className="pcarousel-status">
+          <span className={`pcarousel-live-dot ${shouldAutoAdvance ? 'running' : ''}`} aria-hidden="true" />
+          <span className="mono">INTERACTIVE SCREEN TOUR · v2.0.0</span>
         </div>
 
-        <div className="carousel-controls">
-          <span className="carousel-counter mono" aria-live="polite">
+        <div className="pcarousel-controls">
+          <span className="pcarousel-counter mono" aria-live="polite">
             {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
           </span>
           <button
             type="button"
-            className="carousel-icon-btn"
+            className="pcarousel-ctrl-btn"
             onClick={handlePrev}
             aria-label="Previous screen"
             title="Previous screen"
@@ -222,16 +219,16 @@ export const HeroCarousel: React.FC = () => {
           </button>
           <button
             type="button"
-            className="carousel-icon-btn"
+            className="pcarousel-ctrl-btn"
             onClick={() => setIsPlaying((p) => !p)}
-            aria-label={isPlaying ? 'Pause auto-advance' : 'Resume auto-advance'}
-            title={isPlaying ? 'Pause auto-advance' : 'Resume auto-advance'}
+            aria-label={isPlaying ? 'Pause carousel' : 'Play carousel'}
+            title={isPlaying ? 'Pause carousel' : 'Play carousel'}
           >
             {isPlaying ? '❚❚' : '▶'}
           </button>
           <button
             type="button"
-            className="carousel-icon-btn"
+            className="pcarousel-ctrl-btn"
             onClick={handleNext}
             aria-label="Next screen"
             title="Next screen"
@@ -241,40 +238,68 @@ export const HeroCarousel: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Split Stage */}
-      <div className="carousel-stage">
-        <div
-          key={`copy-${current.id}`}
-          className={`carousel-copy slide-enter-${direction}`}
-        >
-          <div className="carousel-tag mono">{current.tag}</div>
-          <h2 className="carousel-title">{current.title}</h2>
-          <p className="carousel-desc">{current.description}</p>
+      {/* 3D Perspective Stage */}
+      <div className="pcarousel-viewport">
+        <div className="pcarousel-track">
+          {SLIDES.map((slide, idx) => {
+            const offset = getCircularOffset(idx, activeIndex, total);
+            const absOffset = Math.abs(offset);
+            let slotClass = 'is-hidden-right';
+            if (offset === 0) slotClass = 'is-center';
+            else if (offset === -1) slotClass = 'is-left';
+            else if (offset === 1) slotClass = 'is-right';
+            else if (offset < -1) slotClass = 'is-hidden-left';
 
-          <div className="carousel-specs">
-            {current.specs.map((spec) => (
-              <span key={spec} className="carousel-spec-pill mono">
-                {spec}
-              </span>
-            ))}
-          </div>
-        </div>
+            const isInteractiveSide = absOffset === 1;
 
-        <div className="carousel-visual-stage">
-          <div className="carousel-glow" aria-hidden="true" />
-          <div
-            key={`media-${current.id}`}
-            className={`carousel-device-frame ${
-              current.orientation === 'landscape' ? 'is-landscape' : 'is-portrait'
-            } slide-enter-${direction}`}
-          >
-            <img src={current.image} alt={current.alt} loading="eager" />
-          </div>
+            return (
+              <article
+                key={slide.id}
+                className={`pcarousel-card obsidian-surface ${slotClass}`}
+                aria-hidden={offset !== 0}
+                onClick={isInteractiveSide ? () => setActiveIndex(idx) : undefined}
+              >
+                {/* Top Visual Stage */}
+                <div className="pcarousel-card-media">
+                  <div className="pcarousel-card-glow" aria-hidden="true" />
+                  <div
+                    className={`pcarousel-device ${
+                      slide.orientation === 'landscape' ? 'is-landscape' : 'is-portrait'
+                    }`}
+                  >
+                    <img src={slide.image} alt={slide.alt} loading="eager" />
+                  </div>
+                </div>
+
+                {/* Middle Copy */}
+                <div className="pcarousel-card-body">
+                  <div className="pcarousel-card-tag mono">{slide.tag}</div>
+                  <h2 className="pcarousel-card-title">{slide.title}</h2>
+                  <p className="pcarousel-card-desc">{slide.description}</p>
+                </div>
+
+                {/* Bottom Action / Spec Pill */}
+                <div className="pcarousel-card-footer">
+                  <div className="pcarousel-card-pill mono">
+                    <span>{slide.pillText}</span>
+                    {offset === 0 && (
+                      <span
+                        key={`prog-${activeIndex}-${shouldAutoAdvance ? 'play' : 'pause'}`}
+                        className={`pcarousel-pill-progress ${shouldAutoAdvance ? 'animate' : 'paused'}`}
+                        style={{ animationDuration: `${AUTO_INTERVAL_MS}ms` }}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 
-      {/* Bottom Moving Rail */}
-      <div className="carousel-rail" role="tablist" aria-label="Choose app screen">
+      {/* Bottom Screen Selector Rail */}
+      <div className="pcarousel-rail" role="tablist" aria-label="Jump to app screen">
         {SLIDES.map((slide, idx) => {
           const isActive = idx === activeIndex;
           return (
@@ -283,18 +308,10 @@ export const HeroCarousel: React.FC = () => {
               type="button"
               role="tab"
               aria-selected={isActive}
-              className={`carousel-rail-btn ${isActive ? 'active' : ''}`}
-              onClick={() => goTo(idx)}
+              className={`pcarousel-rail-btn ${isActive ? 'active' : ''}`}
+              onClick={() => setActiveIndex(idx)}
             >
-              <span>{slide.label}</span>
-              {isActive && (
-                <span
-                  key={`progress-${activeIndex}-${shouldAutoAdvance ? 'play' : 'pause'}`}
-                  className={`carousel-rail-progress ${shouldAutoAdvance ? 'animate' : 'paused'}`}
-                  style={{ animationDuration: `${AUTO_INTERVAL_MS}ms` }}
-                  aria-hidden="true"
-                />
-              )}
+              {slide.label}
             </button>
           );
         })}
@@ -302,4 +319,3 @@ export const HeroCarousel: React.FC = () => {
     </div>
   );
 };
-
