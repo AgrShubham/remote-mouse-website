@@ -222,6 +222,10 @@ export function App() {
             </a>
           </div>
         </div>
+
+        <div className="footer-credit">
+          Built with love by Shubham Agrawal.
+        </div>
       </footer>
     </>
   );
