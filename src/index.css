@@ -284,81 +284,10 @@ body {
   outline: none;
 }
 
-.pcarousel-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  max-width: 980px;
-  margin: 0 auto 18px;
-  padding: 0 8px;
-}
-
-.pcarousel-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--text-secondary);
-}
-
-.pcarousel-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: var(--text-muted);
-}
-
-.pcarousel-live-dot.running {
-  background: var(--text-primary);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--text-primary) 55%, transparent);
-  animation: carouselPulse 1.8s ease-in-out infinite;
-}
-
-@keyframes carouselPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.85); }
-}
-
-.pcarousel-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.pcarousel-counter {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  margin-right: 4px;
-}
-
-.pcarousel-ctrl-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 9999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-card);
-  color: var(--text-primary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
-}
-
-.pcarousel-ctrl-btn:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-1px);
-}
-
 .pcarousel-viewport {
   position: relative;
   width: 100%;
-  height: 510px;
+  height: 490px;
   perspective: 1400px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
@@ -376,23 +305,24 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 380px;
-  height: 468px;
-  margin-left: -190px;
-  margin-top: -234px;
-  border-radius: 24px;
-  padding: 20px 22px 18px;
+  width: 340px;
+  height: 454px;
+  margin-left: -170px;
+  margin-top: -227px;
+  border-radius: 26px;
+  padding: 18px 18px 16px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: space-between;
   gap: 14px;
   box-shadow: 0 28px 64px rgba(0, 0, 0, 0.48);
   backface-visibility: hidden;
   will-change: transform, opacity;
   transition:
-    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.52s ease,
-    filter 0.52s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease,
+    filter 0.55s ease,
     border-color 0.3s ease;
 }
 
@@ -405,40 +335,40 @@ body {
 }
 
 .pcarousel-card.is-left {
-  transform: translate3d(-94%, 6px, -90px) scale(0.86) rotateY(18deg);
+  transform: translate3d(-96%, 6px, -90px) scale(0.86) rotateY(18deg);
   z-index: 5;
-  opacity: 0.68;
+  opacity: 0.65;
   filter: brightness(0.75);
   cursor: pointer;
 }
 
 .pcarousel-card.is-left:hover {
   opacity: 0.88;
-  filter: brightness(0.9);
+  filter: brightness(0.92);
 }
 
 .pcarousel-card.is-right {
-  transform: translate3d(94%, 6px, -90px) scale(0.86) rotateY(-18deg);
+  transform: translate3d(96%, 6px, -90px) scale(0.86) rotateY(-18deg);
   z-index: 5;
-  opacity: 0.68;
+  opacity: 0.65;
   filter: brightness(0.75);
   cursor: pointer;
 }
 
 .pcarousel-card.is-right:hover {
   opacity: 0.88;
-  filter: brightness(0.9);
+  filter: brightness(0.92);
 }
 
 .pcarousel-card.is-hidden-left {
-  transform: translate3d(-170%, 14px, -180px) scale(0.72) rotateY(26deg);
+  transform: translate3d(-175%, 14px, -180px) scale(0.72) rotateY(26deg);
   z-index: 1;
   opacity: 0;
   pointer-events: none;
 }
 
 .pcarousel-card.is-hidden-right {
-  transform: translate3d(170%, 14px, -180px) scale(0.72) rotateY(-26deg);
+  transform: translate3d(175%, 14px, -180px) scale(0.72) rotateY(-26deg);
   z-index: 1;
   opacity: 0;
   pointer-events: none;
@@ -446,21 +376,23 @@ body {
 
 .pcarousel-card-media {
   position: relative;
-  height: 244px;
-  border-radius: 16px;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 18px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
   border: 1px solid rgba(255, 255, 255, 0.07);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 12px;
+  padding: 14px;
 }
 
 .pcarousel-card-glow {
   position: absolute;
-  width: 220px;
-  height: 220px;
+  width: 240px;
+  height: 240px;
   border-radius: 9999px;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 70%);
   pointer-events: none;
@@ -472,18 +404,18 @@ body {
   overflow: hidden;
   background: #000000;
   border: 4px solid #222530;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
 }
 
 .pcarousel-device.is-portrait {
   height: 100%;
   width: auto;
   aspect-ratio: 9 / 20;
-  border-radius: 18px;
+  border-radius: 22px;
 }
 
 .pcarousel-device.is-landscape {
-  width: 96%;
+  width: 100%;
   height: auto;
   aspect-ratio: 20 / 9;
   border-radius: 14px;
@@ -496,118 +428,36 @@ body {
   display: block;
 }
 
-.pcarousel-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: left;
-}
-
-.pcarousel-card-tag {
-  font-size: 0.68rem;
+.pcarousel-card-label {
+  font-size: 0.94rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #a1a1aa;
+  letter-spacing: -0.015em;
+  color: #f8fafc;
+  padding-bottom: 2px;
 }
 
-.pcarousel-card-title {
-  font-size: 1.18rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.22;
-  margin: 0;
-  color: #ffffff;
-}
-
-.pcarousel-card-desc {
-  font-size: 0.84rem;
-  line-height: 1.48;
-  color: #a1a1aa;
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.pcarousel-card-footer {
-  padding-top: 2px;
-}
-
-.pcarousel-card-pill {
-  position: relative;
-  width: 100%;
-  padding: 9px 14px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #e4e4e7;
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-align: center;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.pcarousel-pill-progress {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 2px;
-  width: 100%;
-  background: #ffffff;
-  transform-origin: left center;
-}
-
-.pcarousel-pill-progress.animate {
-  animation-name: railProgress;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-
-.pcarousel-pill-progress.paused {
-  transform: scaleX(1);
-  opacity: 0.4;
-}
-
-@keyframes railProgress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-.pcarousel-rail {
+.pcarousel-dots {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   gap: 8px;
-  max-width: 920px;
-  margin: 18px auto 0;
+  margin-top: 14px;
 }
 
-.pcarousel-rail-btn {
-  padding: 7px 15px;
+.pcarousel-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
   border-radius: 9999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
+  border: none;
+  background: var(--border-strong);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition: width 0.25s ease, background-color 0.25s ease;
 }
 
-.pcarousel-rail-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-  transform: translateY(-1px);
-}
-
-.pcarousel-rail-btn.active {
-  background: var(--pill-primary-bg);
-  color: var(--pill-primary-fg);
-  border-color: transparent;
+.pcarousel-dot.active {
+  width: 22px;
+  background: var(--text-primary);
 }
 
 /* Screenshots Strip */
@@ -839,16 +689,13 @@ body {
     display: none;
   }
   .pcarousel-viewport {
-    height: 465px;
+    height: 440px;
   }
   .pcarousel-card {
-    width: 310px;
-    height: 430px;
-    margin-left: -155px;
-    margin-top: -215px;
-  }
-  .pcarousel-card-media {
-    height: 210px;
+    width: 280px;
+    height: 400px;
+    margin-left: -140px;
+    margin-top: -200px;
   }
   .feature-panel-body {
     grid-template-columns: 1fr;
@@ -860,27 +707,24 @@ body {
 }
 
 @media (max-width: 600px) {
-  .pcarousel-header {
-    padding: 0 2px;
-  }
   .pcarousel-viewport {
-    height: 440px;
+    height: 410px;
     -webkit-mask-image: none;
     mask-image: none;
   }
   .pcarousel-card {
-    width: min(82vw, 310px);
-    height: 410px;
-    margin-left: calc(min(82vw, 310px) / -2);
-    margin-top: -205px;
-    padding: 16px;
+    width: min(76vw, 270px);
+    height: 380px;
+    margin-left: calc(min(76vw, 270px) / -2);
+    margin-top: -190px;
+    padding: 14px;
   }
   .pcarousel-card.is-left {
-    transform: translate3d(-84%, 6px, -90px) scale(0.84) rotateY(16deg);
+    transform: translate3d(-86%, 6px, -90px) scale(0.84) rotateY(16deg);
     opacity: 0.45;
   }
   .pcarousel-card.is-right {
-    transform: translate3d(84%, 6px, -90px) scale(0.84) rotateY(-16deg);
+    transform: translate3d(86%, 6px, -90px) scale(0.84) rotateY(-16deg);
     opacity: 0.45;
   }
   .downloads-grid {
