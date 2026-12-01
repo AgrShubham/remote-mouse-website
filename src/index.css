@@ -275,8 +275,8 @@ body {
   font-size: 0.95rem;
 }
 
-/* Video Showcase */
-.video-frame {
+/* Interactive Hero Carousel */
+.carousel-frame {
   position: relative;
   z-index: 2;
   width: min(1020px, calc(100% - 2.5rem));
@@ -284,11 +284,286 @@ body {
   border-radius: 24px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
+  outline: none;
 }
 
-.video-frame video {
+.carousel-frame:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), var(--shadow-card);
+}
+
+.carousel-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.carousel-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #a1a1aa;
+}
+
+.carousel-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #52525b;
+}
+
+.carousel-live-dot.running {
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+  animation: carouselPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes carouselPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-counter {
+  font-size: 0.76rem;
+  color: #a1a1aa;
+  margin-right: 6px;
+}
+
+.carousel-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.carousel-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.carousel-stage {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 32px;
+  align-items: center;
+  padding: 36px 40px;
+  min-height: 460px;
+}
+
+.carousel-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.carousel-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #d4d4d8;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 18px;
+}
+
+.carousel-title {
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  margin: 0 0 14px;
+  color: #ffffff;
+}
+
+.carousel-desc {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #a1a1aa;
+  margin: 0 0 24px;
+  max-width: 42ch;
+}
+
+.carousel-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.carousel-spec-pill {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #e4e4e7;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.carousel-visual-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 390px;
+}
+
+.carousel-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.carousel-device-frame {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: #000000;
+  border: 6px solid #1e2029;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.carousel-device-frame.is-portrait {
+  width: 185px;
+  border-radius: 28px;
+}
+
+.carousel-device-frame.is-landscape {
+  width: min(100%, 440px);
+  border-radius: 24px;
+}
+
+.carousel-device-frame img {
   width: 100%;
+  height: auto;
   display: block;
+}
+
+@keyframes slideInNext {
+  from {
+    opacity: 0;
+    transform: translateX(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slideInPrev {
+  from {
+    opacity: 0;
+    transform: translateX(-22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.slide-enter-next {
+  animation: slideInNext 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-enter-prev {
+  animation: slideInPrev 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.carousel-rail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.carousel-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-rail-btn {
+  position: relative;
+  flex: 1 0 auto;
+  padding: 9px 14px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a1a1aa;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.carousel-rail-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.carousel-rail-btn.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.carousel-rail-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: #ffffff;
+  transform-origin: left center;
+}
+
+.carousel-rail-progress.animate {
+  animation-name: railProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.carousel-rail-progress.paused {
+  transform: scaleX(1);
+  opacity: 0.45;
+}
+
+@keyframes railProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 /* Screenshots Strip */
@@ -402,6 +677,11 @@ body {
   border: 1px solid var(--border-subtle);
 }
 
+.feature-panel-media img.is-landscape {
+  max-width: 440px;
+  border-radius: 18px;
+}
+
 /* Downloads Grid */
 .downloads-grid {
   display: grid;
@@ -513,6 +793,22 @@ body {
 @media (max-width: 960px) {
   .nav-links {
     display: none;
+  }
+  .carousel-stage {
+    grid-template-columns: 1fr;
+    padding: 28px 24px;
+    gap: 24px;
+    min-height: auto;
+  }
+  .carousel-copy {
+    align-items: center;
+    text-align: center;
+  }
+  .carousel-specs {
+    justify-content: center;
+  }
+  .carousel-visual-stage {
+    min-height: 320px;
   }
   .feature-panel-body {
     grid-template-columns: 1fr;

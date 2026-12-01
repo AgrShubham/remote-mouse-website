@@ -9,6 +9,7 @@ interface FeatureTab {
   image: string;
   imageAlt: string;
   isBanner?: boolean;
+  isLandscape?: boolean;
 }
 
 const FEATURES: FeatureTab[] = [
@@ -63,10 +64,11 @@ const FEATURES: FeatureTab[] = [
       'Dual analog thumbsticks, D-pad, ABXY buttons, and LT/LB/RT/RB triggers',
       'Built-in Xbox Pro, DualSense, FPS Aim, and Racing presets',
       'Ambient mouse swipe on blank space for quick menu navigation',
-      'Portrait and landscape layouts with haptic rumble feedback',
+      'Full-width landscape controller layout with haptic rumble feedback',
     ],
     image: '/screenshots/gamepad.png',
-    imageAlt: 'Remote Trackpad Pro gamepad screen',
+    imageAlt: 'Remote Trackpad Pro gamepad screen in landscape mode',
+    isLandscape: true,
   },
   {
     id: 'media',
@@ -179,7 +181,11 @@ export const FeaturePanel: React.FC = () => {
           </div>
 
           <div className="feature-panel-media">
-            <img src={current.image} alt={current.imageAlt} />
+            <img
+              src={current.image}
+              alt={current.imageAlt}
+              className={current.isLandscape ? 'is-landscape' : undefined}
+            />
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { DotMatrixCanvas } from './components/DotMatrixCanvas';
 import { Navbar } from './components/Navbar';
+import { HeroCarousel } from './components/HeroCarousel';
 import { FeaturePanel } from './components/FeaturePanel';
 
 type ThemeChoice = 'light' | 'dark';
@@ -125,21 +126,12 @@ export function App() {
                 Download v2.0.0 <span aria-hidden="true">↓</span>
               </a>
               <a href="#demo" className="pill-btn-secondary">
-                Watch Demo
+                Explore Screens
               </a>
             </div>
           </div>
 
-          <div id="demo" className="video-frame obsidian-surface">
-            <video
-              src="/hero-demo.webm"
-              controls
-              autoPlay
-              loop
-              muted
-              playsInline
-            />
-          </div>
+          <HeroCarousel />
         </section>
 
         {/* SIMPLE FEATURE PANEL */}
@@ -193,12 +185,12 @@ export function App() {
         </div>
 
         <div className="footer-bar">
-          <span>Remote Trackpad &amp; Gamepad Pro · v1.6.0</span>
+          <span>Remote Trackpad &amp; Gamepad Pro · v2.0.0</span>
           <div style={{ display: 'flex', gap: '20px' }}>
             <a href="https://github.com/AgrShubham/Remote-trackpad-app" target="_blank" rel="noreferrer">
               App GitHub
             </a>
-            <a href="https://github.com/AgrShubham/Remote-trackpad-app/releases/tag/v1.6.0" target="_blank" rel="noreferrer">
+            <a href="https://github.com/AgrShubham/Remote-trackpad-app/releases/tag/v2.0.0" target="_blank" rel="noreferrer">
               Releases
             </a>
             <a href="https://github.com/AgrShubham/remote-mouse-website" target="_blank" rel="noreferrer">
