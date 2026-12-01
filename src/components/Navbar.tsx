@@ -17,6 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
         <nav className="nav-links" aria-label="Primary">
           <a href="#demo">Showcase</a>
           <a href="#features">Features</a>
+          <a href="#video-demo">Demo Video</a>
           <a href="#downloads">Download</a>
         </nav>
 

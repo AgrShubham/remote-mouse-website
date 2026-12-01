@@ -576,6 +576,49 @@ body {
   border-radius: 18px;
 }
 
+/* Demo Video Section */
+.video-showcase-card {
+  width: min(980px, 100%);
+  margin-inline: auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.video-showcase-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.video-showcase-meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #a1a1aa;
+}
+
+.video-showcase-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #f8fafc;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.video-showcase-card video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #07080c;
+}
+
 /* Downloads Grid */
 .downloads-grid {
   display: grid;

@@ -137,6 +137,30 @@ export function App() {
         {/* SIMPLE FEATURE PANEL */}
         <FeaturePanel />
 
+        {/* PRODUCT DEMO VIDEO */}
+        <section id="video-demo" className="section-block container">
+          <div className="section-header">
+            <h2>See v2.0.0 in action.</h2>
+            <p>
+              A full walkthrough of Wi-Fi auto-discovery, 120Hz trackpad, Gboard keyboard, Show on PC, landscape gamepad, and more.
+            </p>
+          </div>
+
+          <div className="video-showcase-card obsidian-surface">
+            <div className="video-showcase-bar">
+              <span className="video-showcase-meta mono">1080P · 60 FPS · NARRATED WALKTHROUGH</span>
+              <span className="video-showcase-badge mono">v2.0.0</span>
+            </div>
+            <video
+              src="/demo-v2.mp4"
+              poster="/demo-poster.jpg"
+              controls
+              playsInline
+              preload="metadata"
+            />
+          </div>
+        </section>
+
         {/* EASY DOWNLOADS */}
         <section id="downloads" className="section-block container">
           <div className="section-header">
