@@ -90,6 +90,7 @@ export const HeroCarousel: React.FC = () => {
   const total = SLIDES.length;
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
     }, AUTO_INTERVAL_MS);
