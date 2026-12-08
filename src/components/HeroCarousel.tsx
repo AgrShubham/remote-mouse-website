@@ -142,40 +142,76 @@ export const HeroCarousel: React.FC = () => {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="pcarousel-viewport">
-        <div className="pcarousel-track">
-          {SLIDES.map((slide, idx) => {
-            const offset = getCircularOffset(idx, activeIndex, total);
-            const absOffset = Math.abs(offset);
-            let slotClass = 'is-hidden-right';
-            if (offset === 0) slotClass = 'is-center';
-            else if (offset === -1) slotClass = 'is-left';
-            else if (offset === 1) slotClass = 'is-right';
-            else if (offset < -1) slotClass = 'is-hidden-left';
+      <div className="pcarousel-stage">
+        <button
+          type="button"
+          className="pcarousel-arrow is-prev"
+          onClick={handlePrev}
+          aria-label="Previous screen"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M10 3.5L5.5 8L10 12.5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
 
-            return (
-              <article
-                key={slide.id}
-                className={`pcarousel-card obsidian-surface ${slotClass}`}
-                aria-hidden={offset !== 0}
-                onClick={absOffset === 1 ? () => setActiveIndex(idx) : undefined}
-              >
-                <div className="pcarousel-card-media">
-                  <div className="pcarousel-card-glow" aria-hidden="true" />
-                  <div
-                    className={`pcarousel-device ${
-                      slide.orientation === 'landscape' ? 'is-landscape' : 'is-portrait'
-                    }`}
-                  >
-                    <img src={slide.image} alt={slide.alt} loading="eager" />
+        <div className="pcarousel-viewport">
+          <div className="pcarousel-track">
+            {SLIDES.map((slide, idx) => {
+              const offset = getCircularOffset(idx, activeIndex, total);
+              const absOffset = Math.abs(offset);
+              let slotClass = 'is-hidden-right';
+              if (offset === 0) slotClass = 'is-center';
+              else if (offset === -1) slotClass = 'is-left';
+              else if (offset === 1) slotClass = 'is-right';
+              else if (offset < -1) slotClass = 'is-hidden-left';
+
+              return (
+                <article
+                  key={slide.id}
+                  className={`pcarousel-card obsidian-surface ${slotClass}`}
+                  aria-hidden={offset !== 0}
+                  onClick={absOffset === 1 ? () => setActiveIndex(idx) : undefined}
+                >
+                  <div className="pcarousel-card-media">
+                    <div className="pcarousel-card-glow" aria-hidden="true" />
+                    <div
+                      className={`pcarousel-device ${
+                        slide.orientation === 'landscape' ? 'is-landscape' : 'is-portrait'
+                      }`}
+                    >
+                      <img src={slide.image} alt={slide.alt} loading="eager" />
+                    </div>
                   </div>
-                </div>
 
-                <div className="pcarousel-card-label">{slide.label}</div>
-              </article>
-            );
-          })}
+                  <div className="pcarousel-card-label">{slide.label}</div>
+                </article>
+              );
+            })}
+          </div>
         </div>
+
+        <button
+          type="button"
+          className="pcarousel-arrow is-next"
+          onClick={handleNext}
+          aria-label="Next screen"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M6 3.5L10.5 8L6 12.5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
       </div>
 
       <div className="pcarousel-dots" role="tablist" aria-label="Choose app screen">
