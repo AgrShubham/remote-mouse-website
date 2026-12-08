@@ -297,7 +297,7 @@ body {
 .pcarousel-viewport {
   position: relative;
   width: 100%;
-  height: 490px;
+  height: 510px;
   perspective: 1400px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
@@ -326,48 +326,75 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.48);
+  box-shadow: none;
   backface-visibility: hidden;
   will-change: transform, opacity;
   transition:
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.55s ease,
-    filter 0.55s ease,
+    background-color 0.35s ease,
     border-color 0.3s ease;
+}
+
+.pcarousel-card .pcarousel-card-media,
+.pcarousel-card .pcarousel-card-label {
+  transition: opacity 0.4s ease;
 }
 
 .pcarousel-card.is-center {
   transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
   z-index: 10;
   opacity: 1;
-  filter: brightness(1);
   border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
 }
 
 .pcarousel-card.is-left {
   transform: translate3d(-96%, 6px, -90px) scale(0.86) rotateY(18deg);
   z-index: 5;
-  opacity: 0.65;
-  filter: brightness(0.75);
+  opacity: 1;
+  background: #12141c;
+  border-color: rgba(255, 255, 255, 0.08);
   cursor: pointer;
 }
 
+.pcarousel-card.is-left .pcarousel-card-media,
+.pcarousel-card.is-left .pcarousel-card-label {
+  opacity: 0.58;
+}
+
 .pcarousel-card.is-left:hover {
+  background: #161923;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.pcarousel-card.is-left:hover .pcarousel-card-media,
+.pcarousel-card.is-left:hover .pcarousel-card-label {
   opacity: 0.88;
-  filter: brightness(0.92);
 }
 
 .pcarousel-card.is-right {
   transform: translate3d(96%, 6px, -90px) scale(0.86) rotateY(-18deg);
   z-index: 5;
-  opacity: 0.65;
-  filter: brightness(0.75);
+  opacity: 1;
+  background: #12141c;
+  border-color: rgba(255, 255, 255, 0.08);
   cursor: pointer;
 }
 
+.pcarousel-card.is-right .pcarousel-card-media,
+.pcarousel-card.is-right .pcarousel-card-label {
+  opacity: 0.58;
+}
+
 .pcarousel-card.is-right:hover {
+  background: #161923;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.pcarousel-card.is-right:hover .pcarousel-card-media,
+.pcarousel-card.is-right:hover .pcarousel-card-label {
   opacity: 0.88;
-  filter: brightness(0.92);
 }
 
 .pcarousel-card.is-hidden-left {
@@ -871,11 +898,9 @@ body {
   }
   .pcarousel-card.is-left {
     transform: translate3d(-84%, 6px, -90px) scale(0.84) rotateY(16deg);
-    opacity: 0.45;
   }
   .pcarousel-card.is-right {
     transform: translate3d(84%, 6px, -90px) scale(0.84) rotateY(-16deg);
-    opacity: 0.45;
   }
   .section-block {
     padding: 44px 0;
