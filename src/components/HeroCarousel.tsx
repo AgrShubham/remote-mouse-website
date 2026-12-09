@@ -86,16 +86,24 @@ function getCircularOffset(index: number, activeIndex: number, total: number): n
 
 export const HeroCarousel: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [isPaused, setIsPaused] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
   const touchStartX = useRef<number | null>(null);
   const total = SLIDES.length;
 
   useEffect(() => {
+    if (isPaused || isHovered || isFocused) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
     }, AUTO_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [total]);
+  }, [total, isPaused, isHovered, isFocused]);
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
@@ -141,6 +149,14 @@ export const HeroCarousel: React.FC = () => {
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setIsFocused(false);
+        }
+      }}
     >
       <div className="pcarousel-stage">
         <button
@@ -214,21 +230,42 @@ export const HeroCarousel: React.FC = () => {
         </button>
       </div>
 
-      <div className="pcarousel-dots" role="tablist" aria-label="Choose app screen">
-        {SLIDES.map((slide, idx) => {
-          const isActive = idx === activeIndex;
-          return (
-            <button
-              key={slide.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              aria-label={slide.label}
-              className={`pcarousel-dot ${isActive ? 'active' : ''}`}
-              onClick={() => setActiveIndex(idx)}
-            />
-          );
-        })}
+      <div className="pcarousel-controls">
+        <div className="pcarousel-dots" role="tablist" aria-label="Choose app screen">
+          {SLIDES.map((slide, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={slide.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={slide.label}
+                className={`pcarousel-dot ${isActive ? 'active' : ''}`}
+                onClick={() => setActiveIndex(idx)}
+              />
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          className="pcarousel-pause-btn"
+          onClick={() => setIsPaused((prev) => !prev)}
+          aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+          title={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+        >
+          {isPaused ? (
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+              <path d="M2.5 1.5L8.5 5L2.5 8.5V1.5Z" />
+            </svg>
+          ) : (
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+              <rect x="2" y="1.75" width="2" height="6.5" rx="0.5" />
+              <rect x="6" y="1.75" width="2" height="6.5" rx="0.5" />
+            </svg>
+          )}
+        </button>
       </div>
     </div>
   );

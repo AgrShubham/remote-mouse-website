@@ -37,15 +37,15 @@ This repository contains the official website and release portal for **[Remote T
 ## Features
 
 - **3D Auto-Moving Screen Carousel (`HeroCarousel.tsx`)**
-  - Visual-first 3D perspective coverflow showcasing all 9 app screens (`Control Hub`, `Trackpad`, `Keyboard`, `Show on PC`, landscape `Gamepad`, `Media`, `Slides`, `Macros`, `Settings`) with automatic rotation and adaptive portrait/landscape device frames.
+  - Visual-first 3D perspective coverflow showcasing all 9 app screens (`Control Hub`, `Trackpad`, `Keyboard`, `Show on PC`, landscape `Gamepad`, `Media`, `Slides`, `Macros`, `Settings`) with left/right arrow buttons, touch swipe, hover/focus pause, and an accessible Pause/Play toggle.
 - **Interactive Feature Explorer (`FeaturePanel.tsx`)**
-  - Tabbed feature breakdown with real `v2.0.0` screenshots across Trackpad, Keyboard, Show on PC, Gamepad (landscape), Media, Slides, Macros, Settings, and Hub & TV.
+  - Tabbed feature breakdown with real `v2.0.0` screenshots across Trackpad, Keyboard, Show on PC, Gamepad (landscape), Media, Slides, Macros, Settings, and Hub & TV (collapses into a swipeable pill rail on mobile).
 - **Narrated 1080p60 Demo Video Section (`#video-demo`)**
   - Embedded Full HD walkthrough (`public/demo-v2.mp4`) with `public/demo-poster.jpg` covering all real-world use cases.
-- **Reactive Dot-Matrix Background (`DotMatrixCanvas.tsx`)**
-  - DPR-aware HTML5 `<canvas>` dot grid that responds to pointer proximity and adapts to light/dark themes.
-- **v2.0.0 Release Center (`#downloads`)**
-  - Direct download cards for Android APK (`app-release.apk`), Windows Server (`RemoteMouseServer.exe`), and Android TV (`android-tv-server.apk`), plus in-development status for iOS & macOS.
+- **Antigravity-Style Magnetic Particle Canvas (`DotMatrixCanvas.tsx`)**
+  - DPR-aware HTML5 `<canvas>` with spring-damper physics (`480` stratified particles) that form an orbiting, radially aligned magnetic halo around the hovered pointer while keeping the headline legible.
+- **v2.0.0 Release Center & Setup Guide (`#downloads`)**
+  - Direct download cards for Android APK (`app-release.apk`), Windows Server (`RemoteMouseServer.exe`), and Android TV (`android-tv-server.apk`), in-development badges for iOS & macOS, and a compact collapsible Windows Firewall / ADB setup guide.
 
 ## Project Structure
 
@@ -59,14 +59,15 @@ remote_mouse_website/
 │   └── screenshots/              # v2.0.0 app screenshots
 ├── src/
 │   ├── components/
-│   │   ├── DotMatrixCanvas.tsx   # Pointer-reactive canvas dot grid
-│   │   ├── FeaturePanel.tsx      # Interactive tabbed feature showcase
-│   │   ├── HeroCarousel.tsx      # 3D auto-moving perspective carousel
-│   │   └── Navbar.tsx            # Sticky header with theme toggle
-│   ├── App.tsx                   # Main page sections, downloads, and footer
-│   ├── index.css                 # Light/dark tokens, 3D carousel & layout styles
+│   ├── DotMatrixCanvas.tsx       # Antigravity-style magnetic halo particle canvas
+│   ├── FeaturePanel.tsx          # Interactive tabbed feature showcase
+│   ├── HeroCarousel.tsx          # 3D perspective carousel with arrows & pause toggle
+│   └── Navbar.tsx                # Sticky header, mobile drawer & theme toggle
+│   ├── App.tsx                   # Main page sections, downloads, setup & footer
+│   ├── index.css                 # Light/dark tokens, 3D carousel & responsive styles
 │   └── main.tsx                  # React root entry point
-├── index.html                    # Document shell, meta tags, and font links
+├── DESIGN_PRINCIPLES.md          # Editorial & anti-AI-slop UI specification
+├── index.html                    # Document shell, meta tags, OG tags & font links
 ├── package.json                  # Project metadata (v2.0.0) and npm scripts
 └── vite.config.ts                # Vite build configuration
 ```

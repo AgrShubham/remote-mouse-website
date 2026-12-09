@@ -67,8 +67,21 @@ const DOWNLOADS: DownloadItem[] = [
   },
 ];
 
+const ADB_CMD = 'adb connect <TV_IP>:5555 && adb install -r android-tv-server.apk';
+
 export function App() {
   const [theme, setTheme] = useState<ThemeChoice>(getInitialTheme);
+  const [copiedAdb, setCopiedAdb] = useState(false);
+
+  const handleCopyAdb = async () => {
+    try {
+      await navigator.clipboard.writeText(ADB_CMD);
+    } catch {
+      // ignore clipboard errors
+    }
+    setCopiedAdb(true);
+    window.setTimeout(() => setCopiedAdb(false), 1800);
+  };
 
   useEffect(() => {
     const meta = document.querySelector('meta[name="color-scheme"]');
@@ -200,6 +213,30 @@ export function App() {
               </div>
             ))}
           </div>
+
+          <details className="setup-note">
+            <summary>First-time setup &amp; Wi-Fi pairing guide</summary>
+            <div className="setup-note-grid">
+              <div>
+                <h4>Windows 10 / 11 Host</h4>
+                <p>
+                  Launch <code className="mono">RemoteMouseServer.exe</code> and allow Private Wi-Fi access if Windows Firewall prompts. Uses local ports <code className="mono">TCP 5000</code>, <code className="mono">UDP 5001–5002</code>, and <code className="mono">TCP 5003</code>.
+                </p>
+              </div>
+              <div>
+                <h4>Android TV Sideload (ADB)</h4>
+                <p>
+                  Install over Wi-Fi and grant Display Over Other Apps &amp; Accessibility permissions on first launch:
+                </p>
+                <div className="setup-cmd-row">
+                  <code className="mono">{ADB_CMD}</code>
+                  <button type="button" className="setup-copy-btn" onClick={handleCopyAdb}>
+                    {copiedAdb ? 'Copied ✓' : 'Copy'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </details>
         </section>
       </main>
 

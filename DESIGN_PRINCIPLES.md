@@ -63,39 +63,40 @@ Keep the page width anchored at `min(1140px, calc(100% - 2.5rem))` (`1200px` for
 
 1. **Sticky Minimal Header (`60px` height)**
    - Translucent page background (`color-mix(in srgb, var(--bg-page) 88%, transparent)`) with `backdrop-filter: blur(14px)` and a `1px` bottom hairline border.
-   - Left: Brand icon (`24px`, `border-radius: 6px`) + brand name.
-   - Center: Maximum 3–4 direct anchor links (`Demo`, `Features`, `Download`). Avoid multi-level mega-menus unless strictly needed.
-   - Right: Single circular theme toggle (`36px × 36px`) + one primary pill CTA (`Download ↓`).
+   - Left: Brand icon (`24px`, `border-radius: 6px`) + single-line `white-space: nowrap` brand name.
+   - Center: Maximum 3–4 direct anchor links (`Showcase`, `Features`, `Demo Video`, `Download`), collapsing into a `44px`-row mobile drawer below `960px`. Avoid multi-level mega-menus unless strictly needed.
+   - Right: Single circular theme toggle (`36px × 36px`), one primary pill CTA (`Download ↓`, hidden below `480px` where hero CTAs take over), and the mobile menu toggle below `960px`.
 
-2. **Hero & Product Demo Video**
-   - Centered eyebrow pill (`v1.5.0 · Local Wi-Fi, Zero Cloud`), tight headline (`clamp(2.65rem, 6vw, 4.75rem)`), 1–2 line subtitle, and 2 pill buttons (`Download` primary + `Watch Demo` secondary).
-   - Directly below: a single rounded (`24px`) `.obsidian-surface` video frame (`max-width: 1020px`) auto-playing the muted, looped product demo video with native controls.
+2. **Hero & 3D Screen Carousel (`#demo`)**
+   - Centered eyebrow pill (`v2.0.0 · Local Wi-Fi, Zero Cloud`), tight headline (`clamp(2.65rem, 6vw, 4.75rem)`), 1–2 line subtitle, and 2 pill buttons (`Download` primary + `Explore Screens` secondary).
+   - Directly below: the 3D perspective device carousel (`HeroCarousel`) using solid opaque `.obsidian-surface` cards (never translucent side cards that bleed background particles or clip bottom shadows), flanked by compact left/right circular arrows, swipe support, hover/focus pause, and an accessible Play/Pause toggle.
 
 3. **Single Tabbed Feature Panel (`#features`)**
    - Instead of repeating feature cards down the page, group all capabilities into **one unified panel** (`.feature-panel`):
-     - Top: Centered pill tabs (`Trackpad`, `Keyboard`, `Gamepad`, `Media & Slides`, `Multi-Host & TV`) using `role="tablist"` / `role="tab"` / `aria-selected`.
+     - Top: Centered pill tabs (`role="tablist"` / `role="tab"` / `aria-selected`) turning into a horizontally scrollable snap rail below `600px`.
      - Body (`.feature-panel-body`): 2-column grid (`1.15fr` copy on left, `0.85fr` real device screenshot on right, collapsing to `1fr` below `960px`).
      - Copy stays concise: 1 heading, 1-line summary, and 4 crisp bullet points.
 
-4. **Easy Action / Download Grid (`#downloads`)**
-   - Responsive `repeat(auto-fit, minmax(280px, 1fr))` grid of clean white/elevated cards (`border-radius: 20px`, `padding: 24px`).
+4. **Narrated Demo Video (`#video-demo`) & Download Grid (`#downloads`)**
+   - Clean `.obsidian-surface` video container (`max-width: 980px`, `16:9` aspect ratio) with a subtle metadata header bar.
+   - Responsive `repeat(auto-fit, minmax(280px, 1fr))` download grid (`border-radius: 20px`, `padding: 24px`) plus a compact collapsible `<details>` first-time setup guide.
    - **Honest Readiness States:**
      - **Released platforms:** Solid primary pill button (`Download APK ↓`, `Download .EXE ↓`, `Download TV APK ↓`).
      - **Upcoming / WIP platforms:** Explicit `IN DEV` pill badge in the card header + dashed muted `.pill-btn-disabled` (`In Development`, `aria-disabled="true"`). Never link a button to a broken or placeholder URL.
 
 5. **Monumental Wordmark Footer**
-   - Top hairline border, full-width tight-tracked brand wordmark (`clamp(2.4rem, 10.2vw, 8.2rem)` sized so it never clips horizontally), and a slim bottom bar with version info and repository links.
+   - Top hairline border, full-width tight-tracked brand wordmark (`clamp(2rem, 10.2vw, 8.2rem)` sized so it never clips horizontally), and a slim bottom bar with version info and repository links.
 
 ---
 
 ## 5. Motion & Ambient Canvas Discipline
 
 - **Ambient Background (`DotMatrixCanvas`):**
-  - Subtle orbital micro-dashes (`3.5px–8px` rounded strokes) drifting slowly around the hero perimeter.
-  - **Center Breathing Zone:** Particles must clear the central headline/CTA box so text legibility is never compromised.
-  - **Pointer Interaction:** Gentle radial repulsion on pointer proximity; never jittery or distracting.
+  - Stratified Halton distribution of short rounded micro-dashes (`3.4px–7px`) that form a smooth, spring-damped **magnetic halo** around the cursor (`ringRadius ~ 118px`, radial alignment, tangential swirl, and velocity stretch).
+  - **Center Breathing Zone:** Soft elliptical alpha mask keeps the central headline/CTA box legible at all times.
+  - **Theme Persistence:** Swap color palettes via ref without resetting particle velocities when toggling light/dark mode.
 - **Compositor-Only Transitions:** Animate only `opacity` and `transform` (`translateY(-1px)` / `translateY(-2px)` on hover, `0.15s–0.2s ease`).
-- **Reduced Motion:** Always check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in canvas/JS loops and honor `@media (prefers-reduced-motion: reduce)` in CSS.
+- **Reduced Motion:** Always check `window.matchMedia('(prefers-reduced-motion: reduce)').matches` in canvas/carousel loops (render static canvas + default carousel to paused) and honor `@media (prefers-reduced-motion: reduce)` in CSS.
 
 ---
 
